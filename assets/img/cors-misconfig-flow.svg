@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'JetBrains Mono', monospace" role="img" aria-label="CORS misconfiguration: reflected origin with credentials lets evil.com read the victim's bank data">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00f0ff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff5577"/></marker>
+  </defs>
+  <rect width="900" height="470" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// CORS misconfiguration: reading the victim's data</text>
+
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="40"  y="56" width="200" height="34" rx="8" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.6"/>
+    <text x="140" y="78" fill="#e2e8f0">evil.com (attacker)</text>
+    <rect x="350" y="56" width="200" height="34" rx="8" fill="#141c2e" stroke="#00f0ff" stroke-opacity="0.5"/>
+    <text x="450" y="78" fill="#e2e8f0">Victim's browser</text>
+    <rect x="660" y="56" width="200" height="34" rx="8" fill="#141c2e" stroke="#00f0ff" stroke-opacity="0.5"/>
+    <text x="760" y="78" fill="#e2e8f0">bank.com API</text>
+  </g>
+  <g stroke="#2a3550" stroke-dasharray="4 5">
+    <line x1="140" y1="90" x2="140" y2="440"/>
+    <line x1="450" y1="90" x2="450" y2="440"/>
+    <line x1="760" y1="90" x2="760" y2="440"/>
+  </g>
+
+  <g font-size="11" fill="#e2e8f0">
+    <line x1="140" y1="130" x2="446" y2="130" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <text x="152" y="124" fill="#ff7a90">1  victim (logged in to bank) opens evil.com</text>
+
+    <rect x="160" y="144" width="270" height="44" rx="6" fill="#1a2238" stroke="#ff5577" stroke-opacity="0.6"/>
+    <text x="170" y="162" fill="#ff7a90">fetch("https://bank.com/api/account",</text>
+    <text x="170" y="178" fill="#ff7a90">      {credentials: "include"})</text>
+
+    <line x1="450" y1="226" x2="756" y2="226" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="462" y="204">2  Origin: https://evil.com</text>
+    <text x="462" y="219">   Cookie: session=… (bank's cookie)</text>
+
+    <line x1="760" y1="290" x2="454" y2="290" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="462" y="252">3  200 OK  {name, balance, csrf_token}</text>
+    <text x="462" y="267" fill="#ff7a90">   Access-Control-Allow-Origin: https://evil.com</text>
+    <text x="462" y="282" fill="#ff7a90">   Access-Control-Allow-Credentials: true</text>
+
+    <rect x="300" y="304" width="300" height="30" rx="6" fill="#1a2238" stroke="#a855f7" stroke-opacity="0.7"/>
+    <text x="312" y="323" fill="#a855f7">4  browser: origin allowed → let JS read</text>
+
+    <line x1="446" y1="370" x2="144" y2="370" stroke="#ff5577" stroke-width="1.8" marker-end="url(#r)"/>
+    <text x="152" y="364" fill="#ff7a90">5  exfiltrate response → evil.com/steal</text>
+  </g>
+  <g font-size="11">
+    <text x="40" y="410" fill="#00ff88">The cookie never goes to evil.com. Only bank's RESPONSE is exposed to the attacker's JS.</text>
+    <text x="40" y="430" fill="#8892a8">Without the ACAO/ACAC headers the request still goes (and acts) — the response is just hidden.</text>
+    <text x="40" y="450" fill="#8892a8">Needs the session cookie to be SameSite=None.</text>
+  </g>
+</svg>

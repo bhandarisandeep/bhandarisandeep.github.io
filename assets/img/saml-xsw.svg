@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'JetBrains Mono', monospace" role="img" aria-label="XML Signature Wrapping: the signature check validates the hidden signed assertion while the login code reads the forged one">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <marker id="gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00ff88"/></marker>
+    <marker id="rd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff5577"/></marker>
+  </defs>
+  <rect width="900" height="440" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// XML Signature Wrapping (XSW)</text>
+
+  <!-- original -->
+  <rect x="30" y="58" width="330" height="250" rx="10" fill="#141c2e" stroke="#00f0ff" stroke-opacity="0.4"/>
+  <text x="50" y="86" fill="#00f0ff" font-size="14" font-weight="700">Original (valid)</text>
+  <g font-size="11">
+    <rect x="50" y="104" width="290" height="180" rx="8" fill="#1a2238" stroke="#2a3550"/>
+    <text x="64" y="126" fill="#8892a8">&lt;Response&gt;</text>
+    <rect x="70" y="138" width="250" height="110" rx="6" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.7"/>
+    <text x="84" y="160" fill="#00ff88">&lt;Assertion ID="a1"&gt;</text>
+    <text x="96" y="182" fill="#e2e8f0">Signature → #a1 ✔</text>
+    <text x="96" y="204" fill="#e2e8f0">Subject: attacker@corp</text>
+    <text x="84" y="234" fill="#00ff88">&lt;/Assertion&gt;</text>
+    <text x="64" y="272" fill="#8892a8">&lt;/Response&gt;</text>
+  </g>
+
+  <!-- wrapped -->
+  <rect x="390" y="58" width="480" height="300" rx="10" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.5"/>
+  <text x="410" y="86" fill="#ff7a90" font-size="14" font-weight="700">Attacker's wrapped response</text>
+  <g font-size="11">
+    <rect x="410" y="104" width="250" height="236" rx="8" fill="#1a2238" stroke="#2a3550"/>
+    <text x="424" y="126" fill="#8892a8">&lt;Response&gt;</text>
+    <rect x="430" y="136" width="214" height="72" rx="6" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.8"/>
+    <text x="442" y="156" fill="#ff7a90">&lt;Assertion ID="evil"&gt;</text>
+    <text x="454" y="176" fill="#e2e8f0">no signature</text>
+    <text x="454" y="196" fill="#ff7a90">Subject: admin@corp</text>
+    <text x="436" y="228" fill="#8892a8">&lt;Extensions&gt;</text>
+    <rect x="442" y="238" width="202" height="72" rx="6" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.7"/>
+    <text x="454" y="258" fill="#00ff88">&lt;Assertion ID="a1"&gt;</text>
+    <text x="466" y="278" fill="#e2e8f0">Signature → #a1</text>
+    <text x="466" y="298" fill="#e2e8f0">attacker@corp</text>
+    <text x="424" y="330" fill="#8892a8">&lt;/Response&gt;</text>
+  </g>
+  <!-- arrows -->
+  <line x1="740" y1="274" x2="650" y2="274" stroke="#00ff88" stroke-width="2" marker-end="url(#gr)"/>
+  <text x="680" y="250" fill="#00ff88" font-size="11">verifier: find #a1</text>
+  <text x="680" y="264" fill="#00ff88" font-size="11">→ "valid ✔"</text>
+  <line x1="740" y1="172" x2="650" y2="172" stroke="#ff5577" stroke-width="2" marker-end="url(#rd)"/>
+  <text x="680" y="148" fill="#ff7a90" font-size="11">login code:</text>
+  <text x="680" y="162" fill="#ff7a90" font-size="11">//Assertion[1]</text>
+  <text x="752" y="176" fill="#ff7a90" font-size="11">→ admin</text>
+
+  <text x="30" y="392" fill="#e2e8f0" font-size="12">Root cause: the element whose signature was checked is not the element that was read.</text>
+  <text x="30" y="414" fill="#00ff88" font-size="12">Fix: read identity only from the node the verifier returns; reject duplicate / extra Assertions.</text>
+</svg>

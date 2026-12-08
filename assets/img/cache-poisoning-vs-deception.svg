@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="'JetBrains Mono', monospace" role="img" aria-label="Web cache poisoning pushes a malicious response to all users; web cache deception pulls one victim's private page out">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff5577"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00f0ff"/></marker>
+  </defs>
+  <rect width="900" height="430" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// Cache poisoning (push IN) vs cache deception (pull OUT)</text>
+
+  <!-- poisoning -->
+  <rect x="30" y="58" width="405" height="350" rx="10" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.5"/>
+  <text x="50" y="86" fill="#ff7a90" font-size="14" font-weight="700">Poisoning → every user</text>
+  <g font-size="11" fill="#e2e8f0">
+    <rect x="50" y="102" width="365" height="44" rx="6" fill="#1a2238" stroke="#ff5577" stroke-opacity="0.6"/>
+    <text x="62" y="120" fill="#ff7a90">1 attacker, on a cache MISS:</text>
+    <text x="62" y="136">GET /home  + X-Forwarded-Host: evil.com</text>
+    <line x1="232" y1="150" x2="232" y2="170" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <rect x="50" y="174" width="365" height="44" rx="6" fill="#1a2238" stroke="#2a3550"/>
+    <text x="62" y="192">2 origin trusts the unkeyed header:</text>
+    <text x="62" y="208" fill="#ff7a90">&lt;script src="//evil.com/app.js"&gt;</text>
+    <line x1="232" y1="222" x2="232" y2="242" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <rect x="50" y="246" width="365" height="44" rx="6" fill="#1a2238" stroke="#a855f7" stroke-opacity="0.7"/>
+    <text x="62" y="264" fill="#a855f7">3 CDN stores it under key</text>
+    <text x="62" y="280" fill="#a855f7">  bank.com/home   (header not in key)</text>
+    <line x1="232" y1="294" x2="232" y2="314" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+    <text x="62" y="334">4 every user: GET /home → HIT →</text>
+    <text x="62" y="350" fill="#ff7a90">  attacker script runs for all</text>
+    <text x="62" y="384" fill="#00ff88">fix: key it or strip it at the CDN</text>
+  </g>
+
+  <!-- deception -->
+  <rect x="465" y="58" width="405" height="350" rx="10" fill="#141c2e" stroke="#00f0ff" stroke-opacity="0.5"/>
+  <text x="485" y="86" fill="#00f0ff" font-size="14" font-weight="700">Deception → one victim's data</text>
+  <g font-size="11" fill="#e2e8f0">
+    <rect x="485" y="102" width="365" height="44" rx="6" fill="#1a2238" stroke="#ff5577" stroke-opacity="0.6"/>
+    <text x="497" y="120" fill="#ff7a90">1 logged-in victim opens a lure:</text>
+    <text x="497" y="136">/account/settings/x.css</text>
+    <line x1="667" y1="150" x2="667" y2="170" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+    <rect x="485" y="174" width="365" height="44" rx="6" fill="#1a2238" stroke="#2a3550"/>
+    <text x="497" y="192">2 origin ignores "/x.css" and returns</text>
+    <text x="497" y="208" fill="#ff7a90">  the victim's private settings page</text>
+    <line x1="667" y1="222" x2="667" y2="242" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+    <rect x="485" y="246" width="365" height="44" rx="6" fill="#1a2238" stroke="#a855f7" stroke-opacity="0.7"/>
+    <text x="497" y="264" fill="#a855f7">3 CDN sees .css → "static" → caches</text>
+    <text x="497" y="280" fill="#a855f7">  the private page</text>
+    <line x1="667" y1="294" x2="667" y2="314" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <text x="497" y="334">4 attacker requests the same URL,</text>
+    <text x="497" y="350" fill="#ff7a90">  no cookie needed → victim's data</text>
+    <text x="497" y="384" fill="#00ff88">fix: cache by Cache-Control, not extension</text>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" font-family="'JetBrains Mono', monospace" role="img" aria-label="Static RSA key exchange has no forward secrecy; ephemeral ECDHE does">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff5577"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00ff88"/></marker>
+  </defs>
+  <rect width="900" height="350" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// Forward secrecy: RSA vs ECDHE</text>
+
+  <rect x="30" y="58" width="405" height="270" rx="10" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.5"/>
+  <text x="50" y="86" fill="#ff7a90" font-size="14" font-weight="700">Static RSA key exchange</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="50" y="110" width="110" height="40" rx="8" fill="#1a2238" stroke="#2a3550"/>
+    <text x="105" y="135" fill="#e2e8f0">Client</text>
+    <rect x="305" y="110" width="110" height="40" rx="8" fill="#1a2238" stroke="#2a3550"/>
+    <text x="360" y="135" fill="#e2e8f0">Server</text>
+  </g>
+  <line x1="162" y1="130" x2="301" y2="130" stroke="#ff5577" stroke-width="2" marker-end="url(#r)"/>
+  <text x="168" y="174" fill="#e2e8f0" font-size="11">RSA_pub(pre-master secret)</text>
+  <text x="168" y="190" fill="#8892a8" font-size="11">the secret itself crosses the wire</text>
+  <g font-size="11" fill="#ff7a90">
+    <text x="50" y="230">recorded traffic today</text>
+    <text x="50" y="248">+ server private key leaks later</text>
+    <text x="50" y="266">= decrypt EVERY past session</text>
+    <text x="50" y="300" fill="#8892a8">"harvest now, decrypt later"</text>
+  </g>
+
+  <rect x="465" y="58" width="405" height="270" rx="10" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.5"/>
+  <text x="485" y="86" fill="#00ff88" font-size="14" font-weight="700">Ephemeral ECDHE (TLS 1.3)</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="485" y="110" width="110" height="40" rx="8" fill="#1a2238" stroke="#2a3550"/>
+    <text x="540" y="135" fill="#e2e8f0">Client</text>
+    <rect x="740" y="110" width="110" height="40" rx="8" fill="#1a2238" stroke="#2a3550"/>
+    <text x="795" y="135" fill="#e2e8f0">Server</text>
+  </g>
+  <line x1="599" y1="130" x2="736" y2="130" stroke="#00ff88" stroke-width="2" marker-start="url(#gm)" marker-end="url(#gm)"/>
+  <text x="603" y="174" fill="#e2e8f0" font-size="11">only temporary public values</text>
+  <text x="603" y="190" fill="#8892a8" font-size="11">secret is computed, never sent</text>
+  <g font-size="11" fill="#00ff88">
+    <text x="485" y="230">ephemeral keys deleted after session</text>
+    <text x="485" y="248">long-term key only SIGNS (identity)</text>
+    <text x="485" y="266">→ key leak cannot decrypt the past</text>
+    <text x="485" y="300" fill="#8892a8">"E" in ECDHE = ephemeral</text>
+  </g>
+</svg>

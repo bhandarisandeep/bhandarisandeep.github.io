@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'JetBrains Mono', monospace" role="img" aria-label="Browser security: SOP, CORS, CSRF, DOM, cache attacks">
+  <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#00ff88" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#00ff88" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="#0f1623"/>
+  <rect width="640" height="300" fill="url(#glow)"/>
+  <g transform="translate(60 80)" fill="none" stroke="url(#cg)" stroke-width="3">
+    <rect x="0" y="30" width="150" height="110" rx="10" fill="rgba(0,255,136,0.05)"/>
+    <path d="M0 56 H150"/>
+    <circle cx="16" cy="43" r="4"/><circle cx="30" cy="43" r="4"/><circle cx="44" cy="43" r="4"/>
+    <path d="M22 80 l-12 14 l12 14 M128 80 l12 14 l-12 14 M84 74 l-18 42"/>
+  </g>
+  <g font-size="13">
+    <rect x="270" y="58" width="330" height="44" rx="8" fill="#141c2e" stroke="#00f0ff" stroke-opacity="0.55"/>
+    <text x="286" y="85" fill="#00f0ff" font-weight="700">CORS</text>
+    <text x="392" y="85" fill="#8892a8">read, not send</text>
+    <rect x="270" y="114" width="330" height="44" rx="8" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.55"/>
+    <text x="286" y="141" fill="#00ff88" font-weight="700">CSRF</text>
+    <text x="392" y="141" fill="#8892a8">send + SameSite</text>
+    <rect x="270" y="170" width="330" height="44" rx="8" fill="#141c2e" stroke="#ff7a90" stroke-opacity="0.55"/>
+    <text x="286" y="197" fill="#ff7a90" font-weight="700">Cache</text>
+    <text x="392" y="197" fill="#8892a8">poison vs deceive</text>
+  </g>
+  <text x="32" y="270" fill="url(#cg)" font-size="16" font-weight="700">// SOP, CORS, CSRF, DOM &amp; Caches</text>
+</svg>

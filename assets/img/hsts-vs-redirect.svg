@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="'JetBrains Mono', monospace" role="img" aria-label="A server redirect leaves the first HTTP request open to SSL stripping; HSTS upgrades inside the browser">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff5577"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00ff88"/></marker>
+  </defs>
+  <rect width="900" height="330" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// Redirect vs HSTS</text>
+
+  <rect x="30" y="58" width="405" height="250" rx="10" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.5"/>
+  <text x="50" y="86" fill="#ff7a90" font-size="14" font-weight="700">Server 301 redirect only</text>
+  <g font-size="11" fill="#e2e8f0">
+    <text x="50" y="118">user types bank.com</text>
+    <line x1="50" y1="134" x2="400" y2="134" stroke="#ff5577" stroke-width="2" marker-end="url(#r)"/>
+    <text x="50" y="154" fill="#ff7a90">GET http://bank.com   (plaintext)</text>
+    <rect x="200" y="168" width="200" height="40" rx="6" fill="#1a2238" stroke="#ff5577" stroke-opacity="0.7"/>
+    <text x="214" y="186" fill="#ff7a90">MITM on café Wi-Fi</text>
+    <text x="214" y="200" fill="#ff7a90">strips HTTPS (sslstrip)</text>
+    <text x="50" y="236">301 → https only if it gets through</text>
+    <text x="50" y="256">cert errors: "Proceed anyway" allowed</text>
+    <text x="50" y="288" fill="#8892a8">every visit starts on HTTP</text>
+  </g>
+
+  <rect x="465" y="58" width="405" height="250" rx="10" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.5"/>
+  <text x="485" y="86" fill="#00ff88" font-size="14" font-weight="700">HSTS (after header / preload)</text>
+  <g font-size="11" fill="#e2e8f0">
+    <text x="485" y="118">user types bank.com</text>
+    <rect x="485" y="130" width="250" height="36" rx="6" fill="#1a2238" stroke="#00ff88" stroke-opacity="0.7"/>
+    <text x="497" y="152" fill="#00ff88">browser: internal 307 → https</text>
+    <line x1="485" y1="186" x2="840" y2="186" stroke="#00ff88" stroke-width="2" marker-end="url(#gm)"/>
+    <text x="485" y="206" fill="#00ff88">GET https://bank.com   (no HTTP request)</text>
+    <text x="485" y="236">cert errors: no click-through</text>
+    <text x="485" y="256">max-age · includeSubDomains · preload</text>
+    <text x="485" y="288" fill="#8892a8">first-visit gap closed by preload list</text>
+  </g>
+</svg>
