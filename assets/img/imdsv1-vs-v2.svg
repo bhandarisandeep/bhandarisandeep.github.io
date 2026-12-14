@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="'JetBrains Mono', monospace" role="img" aria-label="IMDSv1 returns credentials to a single GET; IMDSv2 requires a PUT with a header to get a session token first">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="360" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// IMDSv1 vs IMDSv2</text>
+
+  <rect x="30" y="58" width="405" height="280" rx="10" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.5"/>
+  <text x="50" y="86" fill="#ff7a90" font-size="14" font-weight="700">IMDSv1: one GET, no auth</text>
+  <g font-size="11">
+    <rect x="50" y="104" width="365" height="58" rx="6" fill="#1a2238" stroke="#2a3550"/>
+    <text x="62" y="124" fill="#e2e8f0">GET /latest/meta-data/iam/</text>
+    <text x="62" y="140" fill="#e2e8f0">    security-credentials/&lt;role&gt;</text>
+    <text x="62" y="156" fill="#ff7a90">→ AccessKeyId, SecretAccessKey, Token</text>
+    <text x="50" y="196" fill="#e2e8f0">A URL-only SSRF is enough:</text>
+    <text x="50" y="214" fill="#ff7a90">url=http://169.254.169.254/latest/…</text>
+    <text x="50" y="248" fill="#8892a8">Impact = whatever that IAM role can do</text>
+    <text x="50" y="266" fill="#8892a8">(admin role → whole account)</text>
+    <text x="50" y="314" fill="#8892a8">Capital One 2019 breach pattern</text>
+  </g>
+
+  <rect x="465" y="58" width="405" height="280" rx="10" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.5"/>
+  <text x="485" y="86" fill="#00ff88" font-size="14" font-weight="700">IMDSv2: session token first</text>
+  <g font-size="11">
+    <rect x="485" y="104" width="365" height="42" rx="6" fill="#1a2238" stroke="#2a3550"/>
+    <text x="497" y="122" fill="#e2e8f0">1 PUT /latest/api/token</text>
+    <text x="497" y="138" fill="#00ff88">  X-aws-ec2-metadata-token-ttl-seconds: 21600</text>
+    <rect x="485" y="154" width="365" height="42" rx="6" fill="#1a2238" stroke="#2a3550"/>
+    <text x="497" y="172" fill="#e2e8f0">2 GET …/security-credentials/&lt;role&gt;</text>
+    <text x="497" y="188" fill="#00ff88">  X-aws-ec2-metadata-token: &lt;token&gt;</text>
+    <text x="485" y="222" fill="#e2e8f0">✔ URL-only SSRF can't send PUT or headers</text>
+    <text x="485" y="240" fill="#e2e8f0">✔ hop limit 1 on the token response</text>
+    <text x="485" y="258" fill="#e2e8f0">✔ PUT with X-Forwarded-For is refused</text>
+    <text x="485" y="292" fill="#ff7a90">✘ SSRF controlling method + headers still wins</text>
+    <text x="485" y="314" fill="#8892a8">enforce: HttpTokens=required (+ SCP)</text>
+  </g>
+</svg>

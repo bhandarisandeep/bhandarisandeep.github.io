@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'JetBrains Mono', monospace" role="img" aria-label="SSRF deep dive: metadata, bypasses, DNS rebinding">
+  <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#ff5577" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ff5577" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="#0f1623"/>
+  <rect width="640" height="300" fill="url(#glow)"/>
+  <g transform="translate(40 80)" fill="none" stroke="url(#cg)" stroke-width="3">
+    <rect x="0" y="40" width="70" height="56" rx="8" fill="rgba(0,240,255,0.06)"/>
+    <rect x="130" y="0" width="70" height="56" rx="8" fill="rgba(0,240,255,0.06)"/>
+    <rect x="130" y="80" width="70" height="56" rx="8" fill="rgba(255,85,119,0.08)" stroke="#ff5577"/>
+    <path d="M70 68 H100 V28 H130 M100 68 V108 H130"/>
+  </g>
+  <g font-size="13">
+    <rect x="270" y="58" width="330" height="44" rx="8" fill="#141c2e" stroke="#ff7a90" stroke-opacity="0.55"/>
+    <text x="286" y="85" fill="#ff7a90" font-weight="700">IMDS</text>
+    <text x="392" y="85" fill="#8892a8">169.254.169.254</text>
+    <rect x="270" y="114" width="330" height="44" rx="8" fill="#141c2e" stroke="#00f0ff" stroke-opacity="0.55"/>
+    <text x="286" y="141" fill="#00f0ff" font-weight="700">Bypasses</text>
+    <text x="392" y="141" fill="#8892a8">blocklists lose</text>
+    <rect x="270" y="170" width="330" height="44" rx="8" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.55"/>
+    <text x="286" y="197" fill="#00ff88" font-weight="700">Rebinding</text>
+    <text x="392" y="197" fill="#8892a8">check ≠ use</text>
+  </g>
+  <text x="32" y="270" fill="url(#cg)" font-size="16" font-weight="700">// SSRF Deep Dive</text>
+</svg>
