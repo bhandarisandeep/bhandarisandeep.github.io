@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'JetBrains Mono', monospace" role="img" aria-label="Where IAM things live in the AWS console: the IAM console in each account, AWS Organizations in the management account, and resource policies on each resource">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="560" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// Where to find it in the AWS console</text>
+
+  <!-- Organizations -->
+  <rect x="30" y="56" width="840" height="120" rx="10" fill="#141c2e" stroke="#a855f7" stroke-opacity="0.6"/>
+  <text x="50" y="82" fill="#a855f7" font-size="14" font-weight="700">AWS Organizations  (open it from the MANAGEMENT account)</text>
+  <g font-size="11" fill="#e2e8f0">
+    <text x="50" y="106">AWS accounts → Root → OUs → member accounts</text>
+    <text x="50" y="126">Policies → Service control policies (SCPs) · Resource control policies (RCPs)</text>
+    <text x="50" y="146">  attach to Root / OU / account — never to a user, group or role</text>
+    <text x="50" y="166" fill="#8892a8">Not visible from a member account's IAM console; you only feel it as "AccessDenied" even as admin.</text>
+  </g>
+
+  <!-- IAM console -->
+  <rect x="30" y="190" width="410" height="350" rx="10" fill="#141c2e" stroke="#00f0ff" stroke-opacity="0.5"/>
+  <text x="50" y="216" fill="#00f0ff" font-size="14" font-weight="700">IAM console (in EVERY account)</text>
+  <g font-size="11">
+    <text x="50" y="244" fill="#00f0ff">Access management</text>
+    <text x="64" y="264" fill="#e2e8f0">User groups → Permissions tab</text>
+    <text x="64" y="282" fill="#e2e8f0">Users → Permissions · Security credentials</text>
+    <text x="64" y="300" fill="#e2e8f0">         (access keys, MFA) · Groups</text>
+    <text x="64" y="318" fill="#e2e8f0">Roles → Permissions · Trust relationships</text>
+    <text x="64" y="336" fill="#e2e8f0">         (trust policy, ExternalId lives here)</text>
+    <text x="64" y="354" fill="#e2e8f0">Policies → AWS managed · Customer managed</text>
+    <text x="64" y="372" fill="#e2e8f0">Identity providers → OIDC / SAML (federation)</text>
+    <text x="64" y="390" fill="#e2e8f0">Permissions boundary → on a user/role page</text>
+    <text x="50" y="418" fill="#00f0ff">Access reports</text>
+    <text x="64" y="438" fill="#e2e8f0">IAM Access Analyzer → external / unused access</text>
+    <text x="64" y="456" fill="#e2e8f0">Credential report → old keys, no-MFA users</text>
+    <text x="64" y="474" fill="#e2e8f0">Last accessed → on each user/role/policy</text>
+    <text x="50" y="506" fill="#8892a8">Inline policy = embedded in one user/group/role;</text>
+    <text x="50" y="524" fill="#8892a8">managed policy = standalone, reusable.</text>
+  </g>
+
+  <!-- Resource policies + others -->
+  <rect x="460" y="190" width="410" height="200" rx="10" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.5"/>
+  <text x="480" y="216" fill="#00ff88" font-size="14" font-weight="700">Resource policies (on the resource)</text>
+  <g font-size="11" fill="#e2e8f0">
+    <text x="480" y="244">S3 → bucket → Permissions → Bucket policy</text>
+    <text x="480" y="264">KMS → key → Key policy</text>
+    <text x="480" y="284">SQS / SNS → queue/topic → Access policy</text>
+    <text x="480" y="304">Lambda → function → Configuration</text>
+    <text x="480" y="320">         → Permissions → Resource-based policy</text>
+    <text x="480" y="340">Secrets Manager → secret → Resource permissions</text>
+    <text x="480" y="364" fill="#8892a8">Cross-account access usually needs BOTH sides:</text>
+    <text x="480" y="380" fill="#8892a8">identity policy + resource / trust policy.</text>
+  </g>
+
+  <rect x="460" y="404" width="410" height="136" rx="10" fill="#141c2e" stroke="#ffb020" stroke-opacity="0.55"/>
+  <text x="480" y="430" fill="#ffb020" font-size="14" font-weight="700">Related consoles</text>
+  <g font-size="11" fill="#e2e8f0">
+    <text x="480" y="456">IAM Identity Center → workforce SSO users,</text>
+    <text x="480" y="472">  permission sets mapped to accounts</text>
+    <text x="480" y="494">CloudTrail → Event history: who did what</text>
+    <text x="480" y="516">EC2 → instance → Actions → Instance settings</text>
+    <text x="480" y="532">  → Modify instance metadata options (IMDSv2)</text>
+  </g>
+</svg>

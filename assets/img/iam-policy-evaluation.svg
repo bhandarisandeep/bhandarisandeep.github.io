@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'JetBrains Mono', monospace" role="img" aria-label="Simplified AWS policy evaluation: explicit deny, SCP ceiling, resource and identity policy allows, permission boundary, session policy">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00f0ff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff5577"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00ff88"/></marker>
+  </defs>
+  <rect width="900" height="470" fill="#0a0e17"/>
+  <text x="30" y="36" fill="url(#g)" font-size="18" font-weight="700">// Policy evaluation (simplified, same account)</text>
+
+  <g font-size="12">
+    <rect x="40" y="58" width="200" height="36" rx="8" fill="#141c2e" stroke="#2a3550"/>
+    <text x="54" y="81" fill="#e2e8f0">Request: s3:GetObject</text>
+    <line x1="140" y1="94" x2="140" y2="112" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+
+    <rect x="40" y="116" width="420" height="40" rx="8" fill="#1a2238" stroke="#ff5577" stroke-opacity="0.7"/>
+    <text x="54" y="141" fill="#ff7a90">1 Explicit Deny in ANY policy?</text>
+    <line x1="462" y1="136" x2="636" y2="136" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <text x="520" y="128" fill="#ff7a90" font-size="11">yes</text>
+    <line x1="140" y1="156" x2="140" y2="174" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+    <text x="150" y="170" fill="#8892a8" font-size="11">no</text>
+
+    <rect x="40" y="178" width="420" height="40" rx="8" fill="#1a2238" stroke="#a855f7" stroke-opacity="0.7"/>
+    <text x="54" y="203" fill="#a855f7">2 SCPs (and RCPs) allow the action?</text>
+    <line x1="462" y1="198" x2="636" y2="198" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <text x="520" y="190" fill="#ff7a90" font-size="11">no</text>
+    <line x1="140" y1="218" x2="140" y2="236" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+
+    <rect x="40" y="240" width="420" height="52" rx="8" fill="#1a2238" stroke="#00f0ff" stroke-opacity="0.6"/>
+    <text x="54" y="262" fill="#00f0ff">3 Resource policy OR identity policy</text>
+    <text x="54" y="280" fill="#00f0ff">  has an Allow?</text>
+    <line x1="462" y1="266" x2="636" y2="266" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <text x="520" y="258" fill="#ff7a90" font-size="11">no</text>
+    <line x1="140" y1="292" x2="140" y2="310" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+
+    <rect x="40" y="314" width="420" height="40" rx="8" fill="#1a2238" stroke="#00f0ff" stroke-opacity="0.6"/>
+    <text x="54" y="339" fill="#00f0ff">4 Permission boundary allows it?</text>
+    <line x1="462" y1="334" x2="636" y2="334" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <line x1="140" y1="354" x2="140" y2="372" stroke="#00f0ff" stroke-width="1.6" marker-end="url(#c)"/>
+
+    <rect x="40" y="376" width="420" height="40" rx="8" fill="#1a2238" stroke="#00f0ff" stroke-opacity="0.6"/>
+    <text x="54" y="401" fill="#00f0ff">5 Session policy allows it? (if any)</text>
+    <line x1="462" y1="396" x2="636" y2="396" stroke="#ff5577" stroke-width="1.6" marker-end="url(#r)"/>
+    <line x1="250" y1="416" x2="250" y2="436" stroke="#00ff88" stroke-width="1.8" marker-end="url(#gm)"/>
+
+    <rect x="640" y="116" width="220" height="300" rx="10" fill="#141c2e" stroke="#ff5577" stroke-opacity="0.6"/>
+    <text x="750" y="260" fill="#ff7a90" font-size="16" font-weight="700" text-anchor="middle">DENY</text>
+    <text x="750" y="284" fill="#8892a8" font-size="11" text-anchor="middle">default is implicit deny</text>
+
+    <rect x="160" y="438" width="180" height="26" rx="6" fill="#141c2e" stroke="#00ff88" stroke-opacity="0.7"/>
+    <text x="250" y="456" fill="#00ff88" font-weight="700" text-anchor="middle">ALLOW</text>
+  </g>
+  <text x="380" y="456" fill="#8892a8" font-size="11">SCPs, boundaries, session policies never grant; they only cap.</text>
+</svg>
