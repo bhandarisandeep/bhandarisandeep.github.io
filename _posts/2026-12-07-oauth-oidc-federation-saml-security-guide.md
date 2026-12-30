@@ -422,18 +422,27 @@ Reading about PKCE is one thing; watching a stolen authorization code bounce off
 the token endpoint is what makes it stick. Here is a self-contained lab against a
 real OAuth server (Keycloak), no cloud account needed.
 
-### 1. Run Keycloak in Docker
+### 1. Run Keycloak in Docker (one command, fully set up)
+
+Grab the realm file [`lab-realm.json`](/assets/labs/lab-realm.json) into the
+current directory, then:
 
 ```bash
 docker run -p 8080:8080 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
   -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
-  quay.io/keycloak/keycloak:26.0 start-dev
+  -v "$(pwd)/lab-realm.json:/opt/keycloak/data/import/lab-realm.json" \
+  quay.io/keycloak/keycloak:26.0 start-dev --import-realm
 ```
 
-Open `http://localhost:8080`, sign in as `admin` / `admin`.
+`--import-realm` builds everything on startup: the `lab` realm, the public client
+`pkce-demo` (PKCE **S256**, redirect `http://localhost:8765/callback`), and a user
+`tester` / `password`. No clicking. Admin console is at `http://localhost:8080`
+(`admin` / `admin`) if you want to look around.
 
-### 2. Create a realm, a public client, and a user
+### 2. (Optional) build it by hand instead
+
+If you'd rather set it up manually to see each setting:
 
 - **Realm:** top-left dropdown → *Create realm* → name it `lab`.
 - **Client:** *Clients* → *Create client* → Client ID `pkce-demo`, type *OpenID
