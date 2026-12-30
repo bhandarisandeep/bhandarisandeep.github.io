@@ -460,6 +460,60 @@ It prints the `code_verifier` and `code_challenge`, opens the browser to
 console: the **challenge** goes out at `/authorize`, the **verifier** only at
 `/token`.
 
+### Request-by-request walkthrough
+
+Three parties, all local: **Keycloak** is the authorization server, the **script**
+is the public client (the app), and the **browser** is you (the user). Here is
+every request, in order, and what it carries.
+
+**Request 1 — `GET /authorize`** (browser → Keycloak). The client starts login.
+Query string carries:
+
+```
+response_type=code
+client_id=pkce-demo
+redirect_uri=http://localhost:8765/callback
+scope=openid
+state=<random>                     # CSRF defence (separate from PKCE)
+code_challenge=<BASE64URL(SHA256(verifier))>
+code_challenge_method=S256         # only the HASH leaves the client here
+```
+
+Keycloak stores the challenge against this login and shows its login page. You log
+in as `tester`.
+
+**Request 2 — the redirect back** (Keycloak → browser → your local catcher):
+
+```
+GET http://localhost:8765/callback?code=<authorization_code>&state=<same random>
+```
+
+This is the moment a code can leak (referer, history, an open redirect, a
+malicious app on the same URI). Note: **no verifier is anywhere in this hop.**
+
+**Request 3 — `POST /token`** (script → Keycloak, back channel, no browser):
+
+```
+grant_type=authorization_code
+client_id=pkce-demo
+redirect_uri=http://localhost:8765/callback
+code=<authorization_code>
+code_verifier=<the original random secret>   # the real secret, first time it travels
+```
+
+Keycloak computes `SHA256(code_verifier)`, compares it to the `code_challenge` it
+stored in Request 1, and only if they match returns:
+
+```
+{ "access_token": "...", "id_token": "...", "refresh_token": "...", ... }
+```
+
+So the secret (`code_verifier`) and the thing that leaks (`code`) are never in the
+same request. That is the whole mechanism.
+
+> _Screenshot placeholder: add after running — console output showing the
+> `code_verifier` and `code_challenge` values._
+
 ### 4. Watch it on the wire (Burp)
 
 Point the script's traffic through Burp (or just read Keycloak's access log) and
@@ -473,6 +527,10 @@ line up the two requests:
 The verifier never travels during the browser redirect — so anything that can
 steal the code (referer leak, open redirect, a malicious app on the same URI)
 still never sees the verifier.
+
+> _Screenshot placeholder: add after running — Burp showing (a) the `GET
+> /authorize` request with `code_challenge` + `code_challenge_method=S256`, and
+> (b) the `POST /token` request with `code_verifier`._
 
 ### 5. Prove it: play the code thief
 
@@ -492,6 +550,9 @@ That `invalid_grant` is the whole point: the code is worthless without the
 verifier that only the real client holds. Swap `S256` for `plain` in Keycloak to
 see why S256 matters — with `plain` the challenge *is* the verifier, so anyone who
 sees the first request can replay it.
+
+> _Screenshot placeholder: add after running — the `--tamper` console output and
+> the `POST /token` response showing `invalid_grant`._
 
 ### What to try next
 
