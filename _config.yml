@@ -25,6 +25,12 @@ exclude:
   - Gemfile.lock
   - vendor
 
+# Collections
+collections:
+  labs:
+    output: true
+    permalink: /labs/:name/
+
 # Default layout for posts
 defaults:
   - scope:
@@ -32,3 +38,8 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+  - scope:
+      path: "_labs"
+      type: "labs"
+    values:
+      layout: "lab"

@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="post container">
+  <a href="{{ '/labs/' | relative_url }}" class="post-back">&larr; All labs</a>
+  {% if page.image %}
+    <div class="post-banner">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+    </div>
+  {% endif %}
+  <header class="post-header">
+    <h1 class="post-title"><span class="accent">//</span> {{ page.title }}</h1>
+    {% assign read_words = content | number_of_words %}
+    {% assign read_time = read_words | divided_by: 200.0 | ceil %}
+    {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
+    <div class="post-meta">
+      <span class="post-read-time">Hands-on lab · {{ read_time }} min</span>
+      {% if page.difficulty %}<span class="post-read-time">{{ page.difficulty }}</span>{% endif %}
+      {% if page.tags.size > 0 %}
+        <span class="post-tags">
+          {% for tag in page.tags %}<span class="post-tag">#{{ tag }}</span>{% endfor %}
+        </span>
+      {% endif %}
+    </div>
+    {% if page.summary %}<p class="post-list-intro">{{ page.summary }}</p>{% endif %}
+  </header>
+
+  <div class="post-body">
+    {{ content }}
+  </div>
+</article>

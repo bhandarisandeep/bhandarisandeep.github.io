@@ -1,0 +1,40 @@
+---
+layout: default
+title: Labs
+permalink: /labs/
+---
+<section class="post-list container">
+  <h1 class="section-title"><span class="accent">//</span> Labs</h1>
+  <p class="post-list-intro">Hands-on security labs you can run yourself — self-contained setups, scripts, and step-by-step testing. Concepts live on the <a href="{{ '/posts/' | relative_url }}">blog</a>; this is where you get your hands dirty.</p>
+
+  {% if site.labs.size == 0 %}
+    <p class="post-empty">No labs yet — check back soon.</p>
+  {% else %}
+    <ul class="post-index">
+      {% for lab in site.labs %}
+        <li class="post-index-item">
+          <a href="{{ lab.url | relative_url }}">
+            {% if lab.image %}
+              <div class="post-thumb">
+                <img src="{{ lab.image | relative_url }}" alt="{{ lab.title }}" loading="lazy">
+              </div>
+            {% endif %}
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="post-read-time">Hands-on lab</span>
+                {% if lab.difficulty %}<span class="post-read-time">{{ lab.difficulty }}</span>{% endif %}
+              </div>
+              <h2>{{ lab.title }}</h2>
+              {% if lab.summary %}<p>{{ lab.summary | strip_html | truncatewords: 30 }}</p>{% endif %}
+              {% if lab.tags.size > 0 %}
+                <div class="post-tags">
+                  {% for tag in lab.tags %}<span class="post-tag">#{{ tag }}</span>{% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
