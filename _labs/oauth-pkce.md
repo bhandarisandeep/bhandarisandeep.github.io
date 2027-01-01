@@ -1,6 +1,6 @@
 ---
 title: "OAuth PKCE: watch a stolen code die"
-image: /assets/img/pkce-lab-keycloak-start.png
+image: /assets/img/card-oauth-pkce-lab.svg
 tags: [oauth, pkce, keycloak, burp]
 difficulty: Beginner
 summary: "Spin up a real OAuth server (Keycloak) in one command and watch PKCE turn a stolen authorization code into junk. Includes the demo script, the request-by-request flow, and a tamper test that triggers invalid_grant."
