@@ -440,6 +440,11 @@ docker run -p 8080:8080 \
 `tester` / `password`. No clicking. Admin console is at `http://localhost:8080`
 (`admin` / `admin`) if you want to look around.
 
+![Keycloak starting up with the lab realm imported via --import-realm](/assets/img/pkce-lab-keycloak-start.png)
+
+The `UPDATE SUMMARY` at the end of the boot log means the realm import ran and the
+schema is initialised. Leave this terminal running — the server lives here.
+
 ### 2. (Optional) build it by hand instead
 
 If you'd rather set it up manually to see each setting:
